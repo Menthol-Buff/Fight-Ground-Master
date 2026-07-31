@@ -1,0 +1,645 @@
+/* ========================================
+   斗地主 - Fight the Landlord
+   Card Game Styles
+   ======================================== */
+
+:root {
+  --table-green: #1a6b3c;
+  --table-green-dark: #14522e;
+  --table-green-light: #228b4a;
+  --gold: #d4a853;
+  --gold-light: #f0d78c;
+  --card-width: 5.5rem;
+  --card-height: 8rem;
+  --card-radius: 0.5rem;
+  --text-light: #f0e6d3;
+  --text-dark: #2a1a0a;
+  --player-bg: rgba(0, 0, 0, 0.3);
+  --btn-primary: #e8a838;
+  --btn-primary-hover: #f0b848;
+  --btn-danger: #c0392b;
+  --btn-danger-hover: #e74c3c;
+  --btn-success: #27ae60;
+  --btn-success-hover: #2ecc71;
+  --btn-hint: #3498db;
+  --btn-hint-hover: #5dade2;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background: radial-gradient(ellipse at center, #1a6b3c 0%, #0d3b1f 70%, #0a2a15 100%);
+  min-height: 100vh;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ========================================
+   Layout
+   ======================================== */
+
+#game-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.5rem;
+  gap: 0.25rem;
+}
+
+#status-bar {
+  text-align: center;
+  color: var(--text-light);
+  font-size: 0.9rem;
+  padding: 0.4rem;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 0.5rem;
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+}
+
+/* ========================================
+   Main Area (AI players + center)
+   ======================================== */
+
+#main-area {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  gap: 0.5rem;
+}
+
+/* ========================================
+   Play Area (Center)
+   ======================================== */
+
+#play-area {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 0.5rem;
+  position: relative;
+  min-height: 200px;
+}
+
+.played-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 80px;
+}
+
+#played-0 { grid-column: 2; grid-row: 2; }
+#played-1 { grid-column: 1; grid-row: 1; }
+#played-2 { grid-column: 3; grid-row: 1; }
+
+.played-cards-row {
+  display: flex;
+  justify-content: center;
+  gap: 0.3rem;
+}
+
+.play-label {
+  color: var(--gold-light);
+  font-size: 0.85rem;
+  font-weight: bold;
+  margin-top: 0.25rem;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+}
+
+.play-label.pass {
+  color: #999;
+  font-size: 1.1rem;
+}
+
+.landlord-cards-preview {
+  grid-column: 2;
+  grid-row: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.landlord-cards-preview .label {
+  color: var(--gold);
+  font-weight: bold;
+  font-size: 0.85rem;
+}
+
+/* ========================================
+   Player Areas
+   ======================================== */
+
+#player-0, #player-1, #player-2 {
+  border-radius: 0.75rem;
+  padding: 0.5rem;
+}
+
+#player-0 {
+  flex-shrink: 0;
+  background: var(--player-bg);
+  backdrop-filter: blur(4px);
+}
+
+#player-1, #player-2 {
+  width: 160px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding-top: 1.5rem;
+}
+
+/* Side AI card backs */
+#cards-1 .card-back,
+#cards-2 .card-back {
+  width: 2.2rem;
+  height: 3.2rem;
+  margin-left: -1.2rem;
+  font-size: 0.6rem;
+}
+
+#cards-1 .card-back:first-child,
+#cards-2 .card-back:first-child {
+  margin-left: 0;
+}
+
+.player-area-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.player-info {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 1rem;
+  background: rgba(0, 0, 0, 0.25);
+  margin-bottom: 0.4rem;
+  transition: all 0.3s ease;
+}
+
+.player-info.active {
+  background: rgba(212, 168, 83, 0.3);
+  box-shadow: 0 0 12px rgba(212, 168, 83, 0.4);
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 8px rgba(212, 168, 83, 0.4); }
+  50% { box-shadow: 0 0 20px rgba(212, 168, 83, 0.7); }
+}
+
+.player-name {
+  color: var(--text-light);
+  font-weight: 600;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+.badge-landlord {
+  background: linear-gradient(135deg, #e8a838, #d4a853);
+  color: #2a1a0a;
+  padding: 0.15rem 0.5rem;
+  border-radius: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+
+.badge-farmer {
+  background: rgba(255,255,255,0.15);
+  color: #bdc3c7;
+  padding: 0.15rem 0.5rem;
+  border-radius: 0.5rem;
+  font-size: 0.75rem;
+}
+
+.card-count {
+  color: #999;
+  font-size: 0.8rem;
+}
+
+/* ========================================
+   Cards Container
+   ======================================== */
+
+.cards-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  min-height: var(--card-height);
+  padding: 0.2rem 0;
+}
+
+#cards-0 .card {
+  margin-left: -2.2rem;
+}
+
+#cards-0 .card:first-child {
+  margin-left: 0;
+}
+
+/* ========================================
+   Card Styles
+   ======================================== */
+
+.card {
+  width: var(--card-width);
+  height: var(--card-height);
+  background: linear-gradient(145deg, #ffffff, #f0f0f0);
+  border-radius: var(--card-radius);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255,255,255,0.6);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, margin-top 0.2s ease;
+  position: relative;
+  border: 1.5px solid rgba(0,0,0,0.1);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
+  z-index: 10;
+}
+
+.card.selected {
+  margin-top: -1.2rem;
+  transform: translateY(-0.8rem);
+  box-shadow: 0 8px 18px rgba(232, 168, 56, 0.5);
+  border: 2px solid var(--gold);
+  background: linear-gradient(145deg, #fffef5, #fff8e1);
+}
+
+.card-red .card-rank,
+.card-red .card-rank-small {
+  color: #d63031;
+}
+
+.card-black .card-rank,
+.card-black .card-rank-small {
+  color: #2d3436;
+}
+
+.card-rank {
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.card-suit {
+  font-size: 1.2rem;
+  margin-top: -0.1rem;
+}
+
+.card-rank-small {
+  position: absolute;
+  bottom: 0.3rem;
+  right: 0.5rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  opacity: 0.6;
+}
+
+/* Card Back */
+.card-back {
+  background: linear-gradient(135deg, #1a3a5c, #2c5f8a);
+  border: 2px solid #3a7cc3;
+  cursor: default;
+}
+
+.card-back .card-rank,
+.card-back .card-suit {
+  color: #4a9cd5;
+}
+
+.card-back:hover {
+  transform: none;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* Played card display (center) */
+.played-cards-row .card {
+  width: 3.8rem;
+  height: 5.5rem;
+  margin-left: -1.5rem;
+}
+
+.played-cards-row .card:first-child {
+  margin-left: 0;
+}
+
+.played-cards-row .card .card-rank { font-size: 1.1rem; }
+.played-cards-row .card .card-suit { font-size: 0.9rem; }
+.played-cards-row .card .card-rank-small { font-size: 0.55rem; }
+
+.played-cards-row .card:hover {
+  transform: none;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  cursor: default;
+}
+
+/* Landlord card preview */
+.landlord-card {
+  width: 3.2rem !important;
+  height: 4.6rem !important;
+}
+
+.landlord-card .card-rank { font-size: 0.9rem; }
+.landlord-card .card-suit { font-size: 0.75rem; }
+
+/* Landlord reveal (face-up cards in center) */
+.landlord-cards-preview.reveal {
+  animation: revealPop 0.5s ease-out;
+}
+
+.landlord-cards-preview.reveal .label {
+  color: var(--gold);
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+.landlord-cards-preview.reveal .card {
+  width: 3.8rem;
+  height: 5.5rem;
+  margin-left: 0;
+  cursor: default;
+}
+
+.landlord-cards-preview.reveal .card .card-rank { font-size: 1.3rem; }
+.landlord-cards-preview.reveal .card .card-suit { font-size: 1rem; }
+
+@keyframes revealPop {
+  0% { transform: scale(0.5); opacity: 0; }
+  60% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.cards-row {
+  display: flex;
+  gap: 0.3rem;
+}
+
+/* Mini card back */
+.card-back-mini {
+  width: 2.8rem;
+  height: 4rem;
+  background: linear-gradient(135deg, #1a3a5c, #2c5f8a);
+  border-radius: 0.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid #3a7cc3;
+  color: #4a9cd5;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+/* No cards message */
+.no-cards {
+  color: rgba(255,255,255,0.4);
+  font-size: 1rem;
+  font-style: italic;
+}
+
+/* Extra card count for AI */
+.extra-count {
+  color: rgba(255,255,255,0.5);
+  font-size: 0.75rem;
+  margin-left: 0.2rem;
+  align-self: center;
+}
+
+/* ========================================
+   Shake animation for invalid plays
+   ======================================== */
+
+.shake {
+  animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+
+/* ========================================
+   Buttons
+   ======================================== */
+
+#action-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 0.6rem 1.5rem;
+  border: none;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  letter-spacing: 0.03em;
+  min-width: 80px;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-play {
+  background: var(--btn-primary);
+  color: #2a1a0a;
+}
+
+.btn-play:hover:not(:disabled) {
+  background: var(--btn-primary-hover);
+}
+
+.btn-pass {
+  background: rgba(255,255,255,0.15);
+  color: var(--text-light);
+}
+
+.btn-pass:hover:not(:disabled) {
+  background: rgba(255,255,255,0.25);
+}
+
+.btn-hint {
+  background: var(--btn-hint);
+  color: white;
+}
+
+.btn-hint:hover:not(:disabled) {
+  background: var(--btn-hint-hover);
+}
+
+.btn-bid {
+  background: linear-gradient(135deg, #e8a838, #f0c060);
+  color: #2a1a0a;
+  font-size: 1.1rem;
+  padding: 0.7rem 2rem;
+}
+
+.btn-bid:hover {
+  background: linear-gradient(135deg, #f0b848, #f8d070);
+}
+
+.btn-restart {
+  background: var(--btn-success);
+  color: white;
+  font-size: 1.1rem;
+  padding: 0.7rem 2rem;
+}
+
+.btn-restart:hover {
+  background: var(--btn-success-hover);
+}
+
+/* New game button (top-right) */
+#btn-new-game {
+  position: fixed;
+  top: 0.8rem;
+  right: 1rem;
+  background: rgba(255,255,255,0.1);
+  color: var(--text-light);
+  border: 1px solid rgba(255,255,255,0.2);
+  padding: 0.4rem 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  z-index: 100;
+}
+
+#btn-new-game:hover {
+  background: rgba(255,255,255,0.2);
+}
+
+/* ========================================
+   Waiting / Status Text
+   ======================================== */
+
+.waiting-text {
+  color: rgba(255,255,255,0.5);
+  font-size: 0.95rem;
+  animation: fadeInOut 2s ease-in-out infinite;
+}
+
+@keyframes fadeInOut {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+}
+
+/* Game result */
+.game-result {
+  font-size: 1.5rem;
+  font-weight: bold;
+  padding: 0.5rem 1rem;
+  border-radius: 0.75rem;
+  text-align: center;
+}
+
+.game-result.win {
+  color: #f0d78c;
+  text-shadow: 0 0 20px rgba(240, 215, 140, 0.5);
+}
+
+.game-result.lose {
+  color: #e74c3c;
+  text-shadow: 0 0 20px rgba(231, 76, 60, 0.5);
+}
+
+/* ========================================
+   Landlord Cards Display
+   ======================================== */
+
+#landlord-cards-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.4rem;
+}
+
+.landlord-cards-label {
+  color: var(--gold);
+  font-weight: bold;
+  font-size: 0.9rem;
+  margin-bottom: 0.3rem;
+}
+
+.landlord-cards-row {
+  display: flex;
+  gap: 0.3rem;
+}
+
+/* ========================================
+   Responsive
+   ======================================== */
+
+@media (max-width: 768px) {
+  :root {
+    --card-width: 4rem;
+    --card-height: 6rem;
+  }
+
+  #game-container {
+    padding: 0.25rem;
+    gap: 0.15rem;
+  }
+
+  .card-rank { font-size: 1.2rem; }
+  .card-suit { font-size: 0.9rem; }
+
+  .played-cards-row .card {
+    width: 2.8rem;
+    height: 4rem;
+    margin-left: -1rem;
+  }
+
+  .played-cards-row .card .card-rank { font-size: 0.85rem; }
+  .played-cards-row .card .card-suit { font-size: 0.7rem; }
+
+  .btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+    min-width: 60px;
+  }
+
+  .player-name { font-size: 0.8rem; }
+  .badge-landlord, .badge-farmer { font-size: 0.65rem; }
+}

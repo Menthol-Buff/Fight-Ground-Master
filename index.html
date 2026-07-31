@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>斗地主 - Fight the Landlord</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div id="game-container">
+    <!-- Status Bar -->
+    <div id="status-bar">斗地主 - 准备开始</div>
+
+    <!-- Main Area -->
+    <div id="main-area">
+      <!-- Player 1 (AI - Left) -->
+      <div id="player-1"></div>
+
+      <!-- Play Area (Center) -->
+      <div id="play-area">
+        <div class="played-area" id="played-1"></div>
+        <div class="played-area" id="played-0"></div>
+        <div class="played-area" id="played-2"></div>
+      </div>
+
+      <!-- Player 2 (AI - Right) -->
+      <div id="player-2"></div>
+    </div>
+
+    <!-- Player 0 (Human - Bottom) -->
+    <div id="player-0"></div>
+
+    <!-- Action Buttons -->
+    <div id="action-buttons"></div>
+  </div>
+
+  <!-- New Game Button (Top Right) -->
+  <button id="btn-new-game">🔄 新游戏</button>
+
+  <!-- Scripts -->
+  <script src="js/card.js"></script>
+  <script src="js/combo.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
